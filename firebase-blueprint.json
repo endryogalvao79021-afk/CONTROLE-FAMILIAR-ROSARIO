@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil autenticado do usuário proprietário das contas financeiras familiares e preferências de acessibilidade.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID do usuário no Firebase Auth",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nome de exibição retornado pelo provedor de login",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "E-mail do usuário autenticado",
+          "maxLength": 254
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Provedor de autenticação utilizado",
+          "enum": ["google.com", "facebook.com", "password", "unknown"],
+          "maxLength": 40
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL da foto de perfil do usuário",
+          "maxLength": 500
+        },
+        "accessibility": {
+          "type": "object",
+          "description": "Preferências de acessibilidade (fontScale, highContrast, reduceMotion, wideSpacing, colorBlindMode, screenReaderMode, enhancedFocus)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data de criação do perfil no servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data da última atualização no servidor"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "providerId",
+        "photoURL",
+        "accessibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FamilyAccount": {
+      "title": "FamilyAccount",
+      "description": "Conta de orçamento familiar contendo rendas, despesas mensais e despesas anuais.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID do usuário proprietário da conta",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nome identificador da conta salva",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Nome da família ou simulação exibido na planilha",
+          "maxLength": 120
+        },
+        "incomes": {
+          "type": "array",
+          "description": "Lista limitada (máx. 50) de fontes de renda mensal"
+        },
+        "monthlyExpenses": {
+          "type": "array",
+          "description": "Lista limitada (máx. 50) de despesas mensais"
+        },
+        "annualExpenses": {
+          "type": "array",
+          "description": "Lista limitada (máx. 50) de despesas anuais"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data de criação da conta no servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data da última atualização da conta no servidor"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "familyName",
+        "incomes",
+        "monthlyExpenses",
+        "annualExpenses",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BillPayable": {
+      "title": "BillPayable",
+      "description": "Conta a pagar com vencimento, categoria, recorrência e status de pagamento.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid"],
+          "maxLength": 16
+        },
+        "recurring": { "type": "boolean" },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "amount",
+        "dueDate",
+        "status",
+        "recurring",
+        "paidAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialGoal": {
+      "title": "FinancialGoal",
+      "description": "Meta financeira familiar com valor alvo, saldo acumulado e prazo.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "targetAmount",
+        "currentAmount",
+        "deadline",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Registro no histórico financeiro (entrada, despesa, pagamento de conta ou aporte em meta).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense", "goal", "bill"],
+          "maxLength": 16
+        },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "type",
+        "amount",
+        "date",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlySnapshot": {
+      "title": "MonthlySnapshot",
+      "description": "Fechamento mensal salvo do orçamento familiar para comparação histórica.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "monthKey": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "familyName": { "type": "string", "maxLength": 120 },
+        "totalIncome": { "type": "number" },
+        "totalMonthlyExpense": { "type": "number" },
+        "totalAnnualExpense": { "type": "number" },
+        "monthlyBalance": { "type": "number" },
+        "savedAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "monthKey",
+        "familyName",
+        "totalIncome",
+        "totalMonthlyExpense",
+        "totalAnnualExpense",
+        "monthlyBalance",
+        "savedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Documentos privados de perfil e acessibilidade de cada usuário autenticado."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FamilyAccount" },
+      "description": "Subcoleção de contas e orçamentos familiares pertencentes exclusivamente ao usuário proprietário."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/BillPayable" },
+      "description": "Subcoleção de contas a pagar do usuário."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/FinancialGoal" },
+      "description": "Subcoleção de metas financeiras do usuário."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Subcoleção de lançamentos do histórico financeiro do usuário."
+    },
+    "/users/{userId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/MonthlySnapshot" },
+      "description": "Subcoleção de fechamentos mensais salvos para comparação histórica."
+    }
+  }
+}

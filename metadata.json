@@ -1,0 +1,8 @@
+{
+  "name": "Remix Controle Financeiro Familiar",
+  "description": "Aplicativo interativo de controle financeiro familiar com entrada dinâmica de renda e despesas, resumo de saldo e gráficos em pizza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
